@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YejebonsDev — Développeur Fullstack</title>
+  <meta name="description" content="Portfolio de Yerima Jean Bosco (YejebonsDev), Développeur Fullstack. Création d'applications web et mobiles avec une touche créative.">
+  
+  <!-- Fonts: Sora, Instrument Serif, Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Instrument+Serif:ital@1&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- DevIcon -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <style>
+    :root {
+      --bg-color: #0A0A14;
+      --accent-color: #7B61FF;
+      --text-color: #F0EFF4;
+      --surface-color: #18181B;
+      --font-title: 'Sora', sans-serif;
+      --font-drama: 'Instrument Serif', serif;
+      --font-code: 'Fira Code', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-title);
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 24px 0;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(10,10,20,0.9), transparent);
+      backdrop-filter: blur(5px);
+    }
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: var(--font-code);
+      font-weight: bold;
+      color: var(--text-color);
+      text-decoration: none;
+      font-size: 1.2rem;
+    }
+    .logo span {
+      color: var(--accent-color);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-family: var(--font-code);
+      font-size: 0.9rem;
+      opacity: 0.7;
+      transition: opacity 0.3s ease, color 0.3s ease;
+    }
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--accent-color);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding-top: 100px;
+    }
+    .hero-bg-code {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      opacity: 0.03;
+      font-family: var(--font-code);
+      font-size: 14px;
+      white-space: pre;
+      color: var(--accent-color);
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(123,97,255,0.12) 0%, rgba(10,10,20,0) 70%);
+      top: 50%;
+      left: 70%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-shadow: 0 0 40px rgba(123,97,255,0.2);
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-family: var(--font-drama);
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: var(--accent-color);
+      margin-bottom: 48px;
+      display: block;
+    }
+
+    .cta-container {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--surface-color);
+      color: var(--text-color);
+      text-decoration: none;
+      font-family: var(--font-code);
+      font-size: 0.9rem;
+      border: 1px solid rgba(240, 239, 244, 0.1);
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: rgba(123,97,255,0.1);
+      border-color: var(--accent-color);
+      transform: translateY(-2px);
+    }
+    .btn-primary {
+      background: var(--accent-color);
+      color: var(--bg-color);
+      border-color: var(--accent-color);
+      font-weight: 500;
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent-color);
+      box-shadow: 0 0 20px rgba(123,97,255,0.4);
+    }
+
+    /* Section Defaults */
+    section {
+      padding: 120px 0;
+      position: relative;
+    }
+    .section-header {
+      margin-bottom: 64px;
+    }
+    .section-title {
+      font-family: var(--font-drama);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      color: var(--text-color);
+    }
+    .section-subtitle {
+      font-family: var(--font-code);
+      font-size: 0.9rem;
+      color: var(--accent-color);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* About */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .about-content { grid-template-columns: 1fr; }
+    }
+    .about-text p {
+      font-size: 1.15rem;
+      color: rgba(240, 239, 244, 0.8);
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+    .traits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .trait-card {
+      background: var(--surface-color);
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid rgba(240, 239, 244, 0.05);
+      transition: all 0.3s ease;
+    }
+    .trait-card:hover {
+      border-color: rgba(123,97,255,0.4);
+      background: rgba(123,97,255,0.05);
+    }
+    .trait-card h3 {
+      font-family: var(--font-code);
+      color: var(--accent-color);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    .trait-card p {
+      font-size: 0.9rem;
+      color: rgba(240, 239, 244, 0.6);
+      line-height: 1.5;
+    }
+
+    /* Stack */
+    .stack-stats {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 64px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      font-family: var(--font-code);
+    }
+    .stat-num {
+      display: block;
+      font-size: 2.5rem;
+      color: var(--accent-color);
+      font-weight: bold;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(240, 239, 244, 0.5);
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 48px;
+    }
+    .stack-category h3 {
+      font-family: var(--font-code);
+      font-size: 1rem;
+      color: var(--accent-color);
+      margin-bottom: 24px;
+      border-bottom: 1px dashed rgba(123,97,255,0.3);
+      padding-bottom: 8px;
+    }
+    .stack-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+      gap: 16px;
+    }
+    .stack-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 8px;
+      background: var(--surface-color);
+      border: 1px solid rgba(240, 239, 244, 0.05);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    .stack-item:hover {
+      background: rgba(123,97,255,0.1);
+      border-color: var(--accent-color);
+      transform: translateY(-4px);
+    }
+    .stack-item i {
+      font-size: 2rem;
+      color: rgba(240, 239, 244, 0.9);
+      transition: color 0.3s ease;
+    }
+    .stack-item:hover i {
+      color: var(--accent-color);
+    }
+    .stack-item span {
+      font-family: var(--font-code);
+      font-size: 0.7rem;
+      text-align: center;
+      color: rgba(240, 239, 244, 0.7);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 32px;
+    }
+    .project-card {
+      background: var(--surface-color);
+      border: 1px solid rgba(240, 239, 244, 0.05);
+      border-radius: 8px;
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      border-color: rgba(240, 239, 244, 0.1);
+    }
+    .project-card:hover::before {
+      transform: translateX(100%);
+    }
+    .project-type {
+      font-family: var(--font-code);
+      font-size: 0.8rem;
+      color: var(--accent-color);
+      margin-bottom: 12px;
+    }
+    .project-title {
+      font-size: 1.75rem;
+      margin-bottom: 16px;
+    }
+    .project-desc {
+      color: rgba(240, 239, 244, 0.7);
+      margin-bottom: 32px;
+      font-size: 1rem;
+      flex-grow: 1;
+    }
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    .project-badge {
+      font-family: var(--font-code);
+      font-size: 0.7rem;
+      padding: 6px 12px;
+      background: rgba(123,97,255,0.05);
+      color: var(--accent-color);
+      border-radius: 4px;
+      border: 1px solid rgba(123,97,255,0.2);
+    }
+    .project-links {
+      display: flex;
+      gap: 16px;
+    }
+    .project-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-family: var(--font-code);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.7;
+      transition: all 0.3s ease;
+    }
+    .project-links a:hover {
+      opacity: 1;
+      color: var(--accent-color);
+    }
+
+    /* Contact */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 64px;
+      background: var(--surface-color);
+      padding: 48px;
+      border-radius: 8px;
+      border: 1px solid rgba(240, 239, 244, 0.05);
+    }
+    @media (max-width: 900px) {
+      .contact-container { grid-template-columns: 1fr; padding: 32px; }
+    }
+    .contact-info p {
+      color: rgba(240, 239, 244, 0.7);
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .contact-item i {
+      color: var(--accent-color);
+      font-size: 1.5rem;
+      margin-top: 4px;
+    }
+    .contact-item-text span {
+      display: block;
+      font-family: var(--font-code);
+      font-size: 0.8rem;
+      color: rgba(240, 239, 244, 0.5);
+      margin-bottom: 4px;
+    }
+    .contact-item-text strong {
+      font-size: 1.1rem;
+      font-weight: normal;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-group label {
+      display: block;
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: rgba(240, 239, 244, 0.7);
+      margin-bottom: 8px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      background: rgba(10,10,20,0.5);
+      border: 1px solid rgba(240, 239, 244, 0.1);
+      padding: 16px;
+      color: var(--text-color);
+      font-family: var(--font-title);
+      font-size: 1rem;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      background: rgba(123,97,255,0.05);
+    }
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    footer {
+      text-align: center;
+      padding: 48px 0;
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: rgba(240, 239, 244, 0.4);
+      border-top: 1px solid rgba(240, 239, 244, 0.05);
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-content">
+      <a href="#" class="logo">Yejebons<span>Dev</span></a>
+      <div class="nav-links">
+        <a href="#about">01. About</a>
+        <a href="#stack">02. Stack</a>
+        <a href="#projects">03. Projets</a>
+        <a href="#contact">04. Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="home">
+    <div class="hero-bg-code" id="bg-code"></div>
+    <div class="hero-glow"></div>
+    <div class="container">
+      <h1 class="reveal">Yerima<br>Jean Bosco</h1>
+      <span class="hero-title reveal" style="transition-delay: 0.1s;">Développeur Fullstack</span>
+      
+      <div class="cta-container reveal" style="transition-delay: 0.2s;">
+        <a href="#projects" class="btn btn-primary">Voir les projets</a>
+        <a href="https://github.com/yejebonsdev" target="_blank" class="btn">
+          <i class="devicon-github-original"></i> GitHub
+        </a>
+        <a href="#contact" class="btn">Me contacter</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">01. Profil</span>
+        <h2 class="section-title">À propos de moi</h2>
+      </div>
+      
+      <div class="about-content">
+        <div class="about-text reveal">
+          <p>Moi c'est YejebonsDev.</p>
+          <p>Je suis le genre de dev qui voit du code partout. Quand je ne suis pas devant mon IDE, je pense probablement à comment optimiser cette fonction que j'ai écrite hier.</p>
+          <p>Ce qui me drive ? Transformer des problèmes complexes en solutions élégantes. J'aime quand c'est propre, maintenable, et que ça fait le job sans fioriture.</p>
+          <p>En dehors du code : café, veille tech, et parfois je touche du vert en vrai pour compenser toutes les heures devant l'écran 😄</p>
+        </div>
+        
+        <div class="traits reveal" style="transition-delay: 0.2s;">
+          <div class="trait-card">
+            <h3>Passionné</h3>
+            <p>J'aime créer des trucs qui ont du sens et qui aident vraiment les gens.</p>
+          </div>
+          <div class="trait-card">
+            <h3>Persévérant</h3>
+            <p>Un bug à 2h du mat ? Pas de souci, je lâche pas tant que c'est pas résolu.</p>
+          </div>
+          <div class="trait-card">
+            <h3>Curieux</h3>
+            <p>Toujours en train d'apprendre une nouvelle tech ou d'optimiser mon code.</p>
+          </div>
+          <div class="trait-card">
+            <h3>Pragmatique</h3>
+            <p>Je préfère une solution simple qui marche qu'une usine à gaz sur-ingénierée.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack Section -->
+  <section id="stack">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">02. Technologies</span>
+        <h2 class="section-title">Stack Technique</h2>
+      </div>
+
+      <div class="stack-stats reveal">
+        <div class="stat">
+          <span class="stat-num">8</span>
+          <span class="stat-label">Langages (C → JavaScript)</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">7</span>
+          <span class="stat-label">Frameworks (Laravel, React...)</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">5</span>
+          <span class="stat-label">Bases de données</span>
+        </div>
+      </div>
+
+      <div class="stack-grid">
+        <!-- Langages -->
+        <div class="stack-category reveal">
+          <h3>Langages de Programmation</h3>
+          <div class="stack-items">
+            <div class="stack-item"><i class="devicon-javascript-plain"></i><span>JavaScript</span></div>
+            <div class="stack-item"><i class="devicon-python-plain"></i><span>Python</span></div>
+            <div class="stack-item"><i class="devicon-java-plain"></i><span>Java</span></div>
+            <div class="stack-item"><i class="devicon-php-plain"></i><span>PHP</span></div>
+            <div class="stack-item"><i class="devicon-cplusplus-plain"></i><span>C++</span></div>
+            <div class="stack-item"><i class="devicon-c-plain"></i><span>C</span></div>
+            <div class="stack-item"><i class="devicon-html5-plain"></i><span>HTML</span></div>
+            <div class="stack-item"><i class="devicon-css3-plain"></i><span>CSS</span></div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="stack-category reveal" style="transition-delay: 0.1s;">
+          <h3>Frameworks Backend</h3>
+          <div class="stack-items">
+            <div class="stack-item"><i class="devicon-nodejs-plain"></i><span>Node.js</span></div>
+            <div class="stack-item"><i class="devicon-laravel-original"></i><span>Laravel</span></div>
+            <div class="stack-item"><i class="devicon-spring-original"></i><span>Spring Boot</span></div>
+            <div class="stack-item"><i class="devicon-django-plain"></i><span>Django</span></div>
+          </div>
+        </div>
+
+        <!-- Frontend & Mobile -->
+        <div class="stack-category reveal" style="transition-delay: 0.2s;">
+          <h3>Frontend & Mobile</h3>
+          <div class="stack-items">
+            <div class="stack-item"><i class="devicon-react-original"></i><span>React</span></div>
+            <div class="stack-item"><i class="devicon-angularjs-plain"></i><span>Angular</span></div>
+            <div class="stack-item"><i class="devicon-flutter-plain"></i><span>Flutter</span></div>
+            <div class="stack-item"><i class="devicon-tailwindcss-original"></i><span>Tailwind</span></div>
+            <div class="stack-item"><i class="devicon-bootstrap-plain"></i><span>Bootstrap</span></div>
+          </div>
+        </div>
+
+        <!-- Databases -->
+        <div class="stack-category reveal" style="transition-delay: 0.3s;">
+          <h3>Bases de Données</h3>
+          <div class="stack-items">
+            <div class="stack-item"><i class="devicon-postgresql-plain"></i><span>PostgreSQL</span></div>
+            <div class="stack-item"><i class="devicon-mysql-plain"></i><span>MySQL</span></div>
+            <div class="stack-item"><i class="devicon-mongodb-plain"></i><span>MongoDB</span></div>
+            <div class="stack-item"><i class="devicon-oracle-original"></i><span>Oracle</span></div>
+            <div class="stack-item"><i class="devicon-sqlite-plain"></i><span>SQLite</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">03. Réalisations</span>
+        <h2 class="section-title">Mes Projets</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card reveal">
+          <span class="project-type">Application Web</span>
+          <h3 class="project-title">Météo App</h3>
+          <p class="project-desc">Une application météo simple et élégante qui affiche les prévisions en temps réel en utilisant l'API d'OpenWeatherMap.</p>
+          <div class="project-stack">
+            <span class="project-badge">JavaScript</span>
+            <span class="project-badge">HTML5</span>
+            <span class="project-badge">CSS3</span>
+            <span class="project-badge">Fetch API</span>
+          </div>
+          <div class="project-links">
+            <a href="#"><i class="devicon-github-original"></i> Code Source</a>
+            <a href="#">↗ Démo Live</a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card reveal" style="transition-delay: 0.1s;">
+          <span class="project-type">Application Frontend</span>
+          <h3 class="project-title">To-Do List Avancée</h3>
+          <p class="project-desc">Gestionnaire de tâches interactif avec système de filtres, catégories et sauvegarde locale via LocalStorage pour ne rien perdre.</p>
+          <div class="project-stack">
+            <span class="project-badge">React</span>
+            <span class="project-badge">Tailwind CSS</span>
+            <span class="project-badge">LocalStorage</span>
+          </div>
+          <div class="project-links">
+            <a href="#"><i class="devicon-github-original"></i> Code Source</a>
+            <a href="#">↗ Démo Live</a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card reveal" style="transition-delay: 0.2s;">
+          <span class="project-type">Générateur Web</span>
+          <h3 class="project-title">Générateur de Citations</h3>
+          <p class="project-desc">Générateur aléatoire de citations inspirantes connectées à une API REST. Permet de partager directement sa citation préférée sur les réseaux.</p>
+          <div class="project-stack">
+            <span class="project-badge">JavaScript</span>
+            <span class="project-badge">API REST</span>
+            <span class="project-badge">CSS Animations</span>
+          </div>
+          <div class="project-links">
+            <a href="#"><i class="devicon-github-original"></i> Code Source</a>
+            <a href="#">↗ Démo Live</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">04. Me Contacter</span>
+        <h2 class="section-title">Un projet en tête ?<br>Discutons-en.</h2>
+      </div>
+
+      <div class="contact-container reveal">
+        <div class="contact-info">
+          <p>Je suis dispo pour des missions freelance, CDI, ou juste échanger sur une idée. Décris ton besoin via le formulaire et je reviens vers toi rapidement.</p>
+          
+          <div class="contact-details">
+            <div class="contact-item">
+              <i>✉</i>
+              <div class="contact-item-text">
+                <span>Email</span>
+                <strong>contact@yejebonsdev.com</strong>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i>📍</i>
+              <div class="contact-item-text">
+                <span>Localisation</span>
+                <strong>Yaoundé, Cameroun</strong>
+                <span style="margin-top:4px">Disponible en remote mondial</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i>⏱</i>
+              <div class="contact-item-text">
+                <span>Disponibilité</span>
+                <strong>Sous 24h en général</strong>
+                <span style="margin-top:4px">Fuseau GMT+1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message envoyé avec succès !');">
+          <div class="form-group">
+            <label for="name">Nom complet *</label>
+            <input type="text" id="name" placeholder="Ton nom" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="ton@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="subject">Sujet *</label>
+            <input type="text" id="subject" placeholder="Projet web, Mission freelance, Question..." required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" placeholder="Décris ton projet : besoins, délai, budget estimé..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Design & Code par YejebonsDev © 2026. Construit avec passion.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const reveals = document.querySelectorAll('.reveal');
+    
+    function checkReveal() {
+      const windowHeight = window.innerHeight;
+      const elementVisible = 100;
+      
+      reveals.forEach((reveal) => {
+        const elementTop = reveal.getBoundingClientRect().top;
+        if (elementTop < windowHeight - elementVisible) {
+          reveal.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', checkReveal);
+    checkReveal(); // Trigger once on load
+
+    // Generate random background code snippets
+    const codeContainer = document.getElementById('bg-code');
+    const snippets = [
+      "function optimize(arr) { return arr.filter(Boolean); }",
+      "const api = async () => await fetch('/data');",
+      "import { useState, useEffect } from 'react';",
+      "SELECT * FROM users WHERE active = true;",
+      "class User extends Model { ... }",
+      "def get_context_data(self, **kwargs):",
+      "<div>{children}</div>",
+      "git commit -m 'feat: add new module'",
+      "docker-compose up -d",
+      "console.log('Hello World');"
+    ];
+
+    let codeHTML = '';
+    for(let i=0; i<50; i++) {
+      const snippet = snippets[Math.floor(Math.random() * snippets.length)];
+      const indent = ' '.repeat(Math.floor(Math.random() * 20));
+      codeHTML += `${indent}${snippet}\n`;
+    }
+    codeContainer.textContent = codeHTML + codeHTML; // Duplicate for continuous scrolling
+  </script>
+</body>
+</html>
